@@ -1,0 +1,76 @@
+# Source - https://colab.research.google.com/drive/1ybKhx2xl38X-29KjgBGsLBDATfHg0BY1#scrollTo=3ZYzcnR-Bhvb&line=6&uniqifier=1
+
+# this project is intended for learning variable assignment, usage,
+# and input control (prompting, validating, applying)
+# what I learned today: while, try, break, except, else, if, functions
+# assigning variable values through floats and integers
+# creating input lists and f-strings
+# october 18th 2025 (~3 hours, assisted)
+
+print("Weekly Budget Balancing")
+
+# sets up loop to retry on invalid input, collects total budget amount, converts
+# string to float for budget calculations
+while True:
+  total_budget_str = input("Total Budget: $")
+  try:
+    total_budget = float(total_budget_str)
+    print(f"Total Budget: ${total_budget:.2f}")
+    break
+  except ValueError:
+      print("Invalid input.")
+
+# now collect the number of expense categories
+
+while True:
+  num_categories_str = input("Number of Expense Categories: ")
+  try:
+    num_categories = int(num_categories_str)
+    if num_categories > 0:
+      break
+    else:
+      print("Invalid input. Please try again.")
+  except ValueError:
+    print("Invalid Input. Please try again.")
+
+# now collect the category names
+expense_categories = []
+
+for i in range(num_categories):
+  print(f"\n--- Category {i + 1} ---")
+
+  # check for valid input in category names
+  while True:
+    category_name = input("Category Name: ")
+    if category_name.strip():
+      break
+    else:
+      print("Invalid input, Please try again.") 
+
+  # now collect the expense amounts by category and append
+
+  while True:
+    expense_amount_str = input(f"Expense amount for {category_name}: $")
+    try:
+      expense_amount = float(expense_amount_str)
+      if expense_amount >= 0:
+        expense_categories.append({"name": category_name, "amount": expense_amount})
+        break
+      else:
+        print("Invalid input. Please try again.")
+    except ValueError:
+      print("Invalid input. Please try again") 
+
+# now add up the total expenses/find excess funds amount
+
+total_expenses = 0
+
+for category in expense_categories:
+    expense_amount = category["amount"]
+    total_expenses += expense_amount
+
+print(f"\nTotal Expenses: ${total_expenses:.2f}")
+
+excess_funds = total_budget - total_expenses
+
+print(f"Excess Funds: ${excess_funds:.2f}")
